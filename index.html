@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cifrado César</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f2;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #cc0066;
+    }
+
+    textarea {
+      border: 2px solid #cc0066;
+      border-radius: 5px;
+      padding: 10px;
+    }
+
+    button {
+      background-color: #cc0066;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff3385;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #660033;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cifrado César</h1>
+
+  <label for="mensaje">Escribe tu mensaje:</label><br>
+  <textarea id="mensaje" rows="4" cols="40" placeholder="Escribe tu texto aquí..."></textarea><br><br>
+
+  <label for="desplazamiento">Desplazamiento:</label>
+  <input type="number" id="desplazamiento" value="3"><br><br>
+
+  <button onclick="cifrar()">Cifrar</button>
+  <button onclick="descifrar()">Descifrar</button>
+
+  <h2>Resultado:</h2>
+  <div id="resultado"></div>
+
+  <script>
+    function cifrar() {
+      let texto = document.getElementById("mensaje").value;
+      let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+      let resultado = "";
+
+      for (let i = 0; i < texto.length; i++) {
+        let c = texto.charCodeAt(i);
+
+        if (c >= 65 && c <= 90) { 
+          // Mayúsculas
+          resultado += String.fromCharCode((c - 65 + desplazamiento) % 26 + 65);
+        } else if (c >= 97 && c <= 122) {
+          // Minúsculas
+          resultado += String.fromCharCode((c - 97 + desplazamiento) % 26 + 97);
+        } else {
+          // Otros caracteres
+          resultado += texto.charAt(i);
+        }
+      }
+
+      document.getElementById("resultado").innerText = resultado;
+    }
+
+    function descifrar() {
+      let texto = document.getElementById("mensaje").value;
+      let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+      let resultado = "";
+
+      for (let i = 0; i < texto.length; i++) {
+        let c = texto.charCodeAt(i);
+
+        if (c >= 65 && c <= 90) { 
+          // Mayúsculas
+          resultado += String.fromCharCode((c - 65 - desplazamiento + 26) % 26 + 65);
+        } else if (c >= 97 && c <= 122) {
+          // Minúsculas
+          resultado += String.fromCharCode((c - 97 - desplazamiento + 26) % 26 + 97);
+        } else {
+          // Otros caracteres
+          resultado += texto.charAt(i);
+        }
+      }
+
+      document.getElementById("resultado").innerText = resultado;
+    }
+  </script>
+</body>
+</html>
